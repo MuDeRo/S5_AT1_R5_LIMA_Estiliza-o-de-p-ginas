@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+
+/* 
+   RESET BÁSICO
+   Remove margens e paddings padrões e garante equilíbrio.
+
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 
+   CONFIGURAÇÕES DO BODY
+   Fundo azul claro e fonte suave para sensação de leveza.
+
+*/
+body {
+     font-family: 'Inter', sans-serif;
+    background-image: url("./ASSETS/fundo.jpg"); /* caminho da imagem */
+    background-size: cover;      /* faz a imagem cobrir a tela inteira */
+    background-repeat: no-repeat; /* evita repetição */
+    background-attachment: fixed; 
+    background-position: center;  /* centraliza */
+    color: #2f3e46;
+    line-height: 1.6;
+}
+
+
+/* 
+   CONTAINER PADRÃO
+   Define largura máxima e centraliza o conteúdo.
+
+*/
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* 
+   CABEÇALHO
+   Usei verde forte (natureza) + azul suave no degradê.
+
+ */
+header {
+    background: linear-gradient(90deg, #2e7d32, #6ac4c4);
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    border-bottom: 4px solid #1b5e20; /* reforça o destaque */
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+
+/* 
+   MENU
+   Escolhi hover com mudança de fundo para destacar interação.
+
+*/
+nav a {
+    color: white;
+    margin: 0 18px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+
+/* 
+   SEÇÕES (BLOCOS)
+   Caixas brancas com sombra leve transmitem organização.
+
+*/
+.bloco {
+    background-color: white;
+    padding: 60px 30px;
+    margin-top: 40px;
+    border-radius: 14px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.bloco.alternado {
+    background-color: #f9fffb; /* leve verde quase branco */
+}
+
+
+/* 
+   TÍTULOS DAS SEÇÕES
+   Verde mais escuro para remeter à natureza.
+*/
+section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #2e7d32;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+
+/* 
+   LISTA DE VALORES
+   Lista sem marcadores para visual limpo.
+ */
+ul {
+    list-style: none;
+}
+
+ul li {
+    margin: 12px 0;
+    font-size: 1.1rem;
+}
+
+
+/* 
+   GALERIA
+   Cards com sombra suave e efeito de zoom no hover. */
+.galeria-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: white;
+    width: 250px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05); /* efeito de destaque */
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.card figcaption {
+    background-color: #dff4e3; /* verde claro */
+    padding: 12px;
+    text-align: center;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+
+/* 
+   RODAPÉ
+   Fixo ao fim da tela, com cor consistente com o cabeçalho.
+
+   */
+footer {
+    background-color: #1b5e20;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+
+
+/* 
+   RESPONSIVIDADE BÁSICA (até 768px)
+   Ajustes simples para telas menores.
+
+ */
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+        padding: 8px 10px;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    .bloco {
+        padding: 40px 20px;
+    }
+}
+
+.trofeus {
+    background: #ffffff;
+    border-left: 8px solid #d4af37; /* dourado estilo premiação */
+}
+
+.trofeus h2 {
+    color: #d4af37; /* dourado */
+    font-size: 2.2rem;
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
+}
+
+/* breve descrição centralizada */
+.descricao-premios {
+    font-size: 1rem;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: #3a4a42;
+}
+
+/* container dos cards */
+.trofeus-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+/* card de cada prêmio */
+.trofeu-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; /* Torna o card um contêiner flexível */
+    flex-direction: column; /* Organiza os filhos (imagem e legenda) em coluna */
+    height: 100%;
+}
+
+.trofeu-card figcaption {
+    
+    flex-grow: 1; /* Força a legenda a ocupar qualquer espaço vertical restante no card */
+    display: flex; /* Torna a legenda um flex container para centralizar melhor o texto */
+    align-items: center; /* Centraliza o texto verticalmente dentro da faixa amarela */
+    justify-content: center; /* Centraliza o texto horizontalmente dentro da faixa amarela */
+}
+
+/* efeito ao passar o mouse (ar de orgulho kakak) */
+.trofeu-card:hover {
+    transform: scale(1.07);
+    box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* imagem */
+.trofeu-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* legenda */
+.trofeu-card figcaption {
+    background-color: #fff8dc; /* dourado bem leve */
+    color: #8b6f28;
+    font-weight: 600;
+    padding: 12px;
+    font-size: 1rem;
+}
+
+
+/* 
+   RESPONSIVIDADE
+ */
+@media (max-width: 768px) {
+    .trofeus h2 {
+        font-size: 1.8rem;
+    }
+
+    .trofeu-card img {
+        height: 150px;
+    }
+}
